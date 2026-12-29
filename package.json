@@ -1,5 +1,14 @@
 {
   "dependencies": {
     "cypress": "^16.3.0"
+  },
+  "scripts": {
+    "serve:site": "http-server public -p 8888 -s",
+    "pretest:site": "cypress install",
+    "test:site": "start-server-and-test serve:site http://localhost:8888 \"cypress run\""
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "start-server-and-test": "^3.0.13"
   }
 }
