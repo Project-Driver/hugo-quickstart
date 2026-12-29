@@ -1,16 +1,14 @@
-describe('empty spec', () => {
+describe('home page', () => {
   beforeEach(() => {
     cy.visit('/')
   })
-  it('displays the resources text', () => {
-    cy.get('h2')
-    .contains('This is a bare-bones Hugo project that has everything you need to quickly deploy it to Netlify');
+
+  it('shows the page heading and intro text', () => {
+    cy.get('h1').should('be.visible').and('contain', 'Quickstart Template')
+    cy.get('h2').should('contain', 'This is a bare-bones Hugo project')
   })
-  it('renders the image', () => {
-    cy.get('img')
-    .should('be.visible')
-    .and(($img) => {
-      expect($img[0].naturalWidth).to.be.greaterThan(0);
-    })
+
+  it('shows the banner image', () => {
+    cy.get('.logo img').should('be.visible').and('have.attr', 'alt', 'netlify + hugo banner')
   })
 })

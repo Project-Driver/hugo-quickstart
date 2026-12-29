@@ -1,17 +1,15 @@
-# example netlify.toml
+# Netlify builds the site with Hugo, then serves public/ locally and runs the
+# Cypress smoke tests against it. A failing test fails the deploy.
+# netlify-plugin-cypress 2.2.1 cannot reach its own server with Cypress 16
+# (ERR_SERVER_NOT_RUNNING), so the tests run from the build command instead.
+# pretest:site runs "cypress install" because Netlify can restore a cached
+# node_modules without the Cypress binary for the current version.
 [build]
-  command = "hugo"
+  command = "hugo && npm run test:site"
   functions = "netlify/functions"
   publish = "public"
 
 [build.environment]
   HUGO_VERSION = "0.101.0"
-
-[[plugins]]
-  package = "netlify-plugin-cypress"
-
-  [plugins.inputs.postBuild]
-    enable = true
-
-  [plugins.inputs]
-    enable = false
+  # Cypress 16 needs Node 22 or newer: https://docs.cypress.io/app/get-started/install-cypress#Nodejs
+  NODE_VERSION = "22"
